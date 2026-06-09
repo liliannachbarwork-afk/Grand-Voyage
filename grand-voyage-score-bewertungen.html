@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Voyage Score &amp; Bewertungen — Baustein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16294A;--paper:#F7F6F3;--gold:#A8884E;--gold-d:#C6A66A;--hair:rgba(22,41,74,.14);
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',-apple-system,sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);color:var(--navy);background:var(--paper);-webkit-font-smoothing:antialiased;padding:clamp(20px,5vw,64px)}
+.wrap{max-width:920px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:6px 0 0}
+.lead{font-size:15px;line-height:1.7;color:rgba(22,41,74,.62);font-weight:300;max-width:560px;margin-top:10px}
+
+/* ===== SCORE-BAUSTEIN ===== */
+.gv-score{background:#fff;border:1px solid var(--hair);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,48px);align-items:start}
+.gvs-badge{text-align:center;border-right:1px solid var(--hair);padding-right:clamp(20px,3vw,40px)}
+.gvs-badge .num{font-family:var(--serif);font-weight:600;font-size:72px;line-height:.9;color:var(--navy)}
+.gvs-badge .out{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(22,41,74,.5);margin-top:6px}
+.gvs-badge .star{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;color:var(--navy)}
+.gvs-badge .star svg{width:15px;height:15px;fill:var(--gold)}
+.gvs-cats{display:flex;flex-direction:column;gap:16px}
+.cat .ct{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.cat .ct .lab{font-size:13.5px;color:var(--navy)}
+.cat .ct .pt{font-family:var(--serif);font-size:18px;color:var(--navy)}
+.cat .ct .pt i{font-style:normal;font-size:12px;color:rgba(22,41,74,.45)}
+.cat .bar{height:4px;background:rgba(22,41,74,.10);position:relative;overflow:hidden}
+.cat .bar span{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#C6A66A,#A8884E)}
+.gvs-foot{grid-column:1/-1;border-top:1px solid var(--hair);margin-top:6px;padding-top:16px;font-size:12.5px;color:rgba(22,41,74,.55);line-height:1.6}
+.gvs-foot b{font-weight:500;color:var(--navy)}
+
+/* ===== BEWERTUNGEN ===== */
+.reviews{margin-top:clamp(40px,6vw,72px)}
+.rv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.rv-avg{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--navy)}
+.rv-avg svg{width:16px;height:16px;fill:var(--gold)}
+.rv-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.rv{background:#fff;padding:22px 24px}
+.rv-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rv-av{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex:none}
+.rv-nm{font-weight:500;font-size:14px}
+.rv-meta{font-size:12px;color:rgba(22,41,74,.5)}
+.rv-stars{margin-left:auto;display:flex;gap:2px}
+.rv-stars svg{width:13px;height:13px;fill:var(--gold)}
+.rv p{font-size:14px;line-height:1.7;color:rgba(22,41,74,.78);font-weight:300}
+.rv.hidden{display:none}
+.rv-more{display:block;margin:26px auto 0;background:transparent;border:1px solid rgba(22,41,74,.28);color:var(--navy);padding:14px 32px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.rv-more:hover{background:var(--navy);color:#fff}
+.rv-more.done{display:none}
+@media(max-width:720px){.gv-score{grid-template-columns:1fr}.gvs-badge{border-right:0;border-bottom:1px solid var(--hair);padding-right:0;padding-bottom:22px}.rv-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="eyebrow">Grand Voyage Score</span>
+  <h2>Transparent bewertet — Kategorie f&uuml;r Kategorie</h2>
+  <p class="lead">Jede Residenz wird von unserem Team nach festen Kriterien gepr&uuml;ft. So setzt sich der Gesamtscore von 100 Punkten zusammen.</p>
+
+  <div class="gv-score" style="margin-top:24px">
+    <div class="gvs-badge">
+      <div class="num">96</div>
+      <div class="out">von 100</div>
+      <div class="star"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg>4.96 &middot; 128</div>
+    </div>
+    <div class="gvs-cats">
+      <div class="cat"><div class="ct"><span class="lab">Lage &amp; Umgebung</span><span class="pt">19<i>&thinsp;/&thinsp;20</i></span></div><div class="bar"><span style="width:95%"></span></div></div>
+      <div class="cat"><div class="ct"><span class="lab">Ausstattung &amp; Komfort</span><span class="pt">18<i>&thinsp;/&thinsp;20</i></span></div><div class="bar"><span style="width:90%"></span></div></div>
+      <div class="cat"><div class="ct"><span class="lab">Sauberkeit &amp; Zustand</span><span class="pt">20<i>&thinsp;/&thinsp;20</i></span></div><div class="bar"><span style="width:100%"></span></div></div>
+      <div class="cat"><div class="ct"><span class="lab">Pr&auml;sentation &amp; Fotos</span><span class="pt">19<i>&thinsp;/&thinsp;20</i></span></div><div class="bar"><span style="width:95%"></span></div></div>
+      <div class="cat"><div class="ct"><span class="lab">Service &amp; Erreichbarkeit</span><span class="pt">20<i>&thinsp;/&thinsp;20</i></span></div><div class="bar"><span style="width:100%"></span></div></div>
+    </div>
+    <div class="gvs-foot">Der <b>Grand Voyage Score</b> ist die Summe aus f&uuml;nf gleich gewichteten Kategorien (je 20&nbsp;Punkte). Ab <b>70&nbsp;Punkten</b> wird eine Residenz aufgenommen; 55&ndash;69&nbsp;Punkte erhalten eine Empfehlung f&uuml;r unsere Foto-, Video- und 360&deg;-Services.</div>
+  </div>
+
+  <section class="reviews">
+    <div class="rv-head">
+      <div><span class="eyebrow">Bewertungen</span><h2>Was G&auml;ste sagen</h2></div>
+      <div class="rv-avg"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg>4.96 von 5 &middot; 128 Bewertungen</div>
+    </div>
+    <div class="rv-list" id="rvList">
+      <article class="rv"><div class="rv-top"><div class="rv-av">SM</div><div><div class="rv-nm">Sophie M.</div><div class="rv-meta">Aufenthalt im Mai 2026</div></div><div class="rv-stars"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></div></div><p>Die Fotos halten, was sie versprechen &mdash; und die Lage &uuml;ber der Bucht ist atemberaubend. Jedes Detail war durchdacht.</p></article>
+      <article class="rv"><div class="rv-top"><div class="rv-av">TR</div><div><div class="rv-nm">Thomas R.</div><div class="rv-meta">Aufenthalt im April 2026</div></div><div class="rv-stars"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></div></div><p>Vom ersten Anruf bis zur Abreise erstklassig betreut. Der Concierge hat sogar einen privaten Koch organisiert.</p></article>
+      <article class="rv"><div class="rv-top"><div class="rv-av">LK</div><div><div class="rv-nm">Lena K.</div><div class="rv-meta">Aufenthalt im M&auml;rz 2026</div></div><div class="rv-stars"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></div></div><p>Makellos sauber und genau wie pr&auml;sentiert. Wir kommen definitiv wieder.</p></article>
+      <article class="rv hidden"><div class="rv-top"><div class="rv-av">MB</div><div><div class="rv-nm">Marco B.</div><div class="rv-meta">Aufenthalt im Februar 2026</div></div><div class="rv-stars"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></div></div><p>Ein Sterneaufenthalt. Die Ausstattung ist edel und durchdacht, der Ausblick unbezahlbar.</p></article>
+      <article class="rv hidden"><div class="rv-top"><div class="rv-av">AV</div><div><div class="rv-nm">Anna V.</div><div class="rv-meta">Aufenthalt im Januar 2026</div></div><div class="rv-stars"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></div></div><p>Die Videotour hatte mich &uuml;berzeugt &mdash; vor Ort war es noch sch&ouml;ner. Perfekte Kommunikation.</p></article>
+      <article class="rv hidden"><div class="rv-top"><div class="rv-av">JF</div><div><div class="rv-nm">Julian F.</div><div class="rv-meta">Aufenthalt im Dezember 2025</div></div><div class="rv-stars"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></div></div><p>Diskreter Service auf h&ouml;chstem Niveau. Man f&uuml;hlt sich sofort zu Hause.</p></article>
+    </div>
+    <button class="rv-more" id="rvMore">Mehr Bewertungen laden (3 von 128)</button>
+  </section>
+
+</div>
+<script>
+  (function(){
+    var more=document.getElementById('rvMore');
+    more.addEventListener('click',function(){
+      document.querySelectorAll('.rv.hidden').forEach(function(el){el.classList.remove('hidden');});
+      more.classList.add('done');
+    });
+  })();
+</script>
+</body>
+</html>

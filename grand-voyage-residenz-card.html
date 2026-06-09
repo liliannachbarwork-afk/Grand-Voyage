@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Voyage — Residenz-Card (Asset)</title>
+<!-- KANONISCHE Unterkunfts-Card. Dieselbe Struktur/CSS auf Startseite & Residenzen verwenden.
+     Im Code spaeter eine Komponente: <ResidenzCard img score rate price region name meta /> -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16294A;--paper:#F7F6F3;--gold:#A8884E;--gold-d:#C6A66A;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--paper);color:var(--navy);padding:clamp(20px,5vw,64px);-webkit-font-smoothing:antialiased}
+.head{max-width:1000px;margin:0 auto 26px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.head h1{font-family:var(--serif);font-weight:500;font-size:32px;margin:6px 0 6px}
+.head p{font-size:14px;line-height:1.7;color:rgba(22,41,74,.62);font-weight:300;max-width:560px}
+.grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+
+/* === CARD ASSET === */
+.res{background:#fff;overflow:hidden;border:1px solid rgba(22,41,74,.12);transition:transform .4s,box-shadow .4s;display:block}
+.res:hover{transform:translateY(-6px);box-shadow:0 28px 66px rgba(22,41,74,.13)}
+.res .ph{position:relative;aspect-ratio:4/5;overflow:hidden}
+.res .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.res:hover .ph img{transform:scale(1.06)}
+.res .rev{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .4s;background:linear-gradient(180deg,rgba(10,22,40,0) 36%,rgba(8,18,34,.78) 100%);z-index:2}
+.res:hover .rev{opacity:1}
+.res .fav{position:absolute;top:13px;right:13px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;transition:.2s}
+.res .fav:hover{background:rgba(255,255,255,.26)}
+.res .fav svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.6}
+.res .fav.active svg{fill:var(--gold-d);stroke:var(--gold-d)}
+.res .rev-info{padding:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:#fff}
+.res .rev-l{display:flex;flex-direction:column;gap:6px;min-width:0}
+.res .rate{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff}
+.res .rate svg{width:14px;height:14px}
+.res .price{font-size:12.5px;color:rgba(255,255,255,.9)}
+.res .price b{font-family:var(--serif);font-weight:500;font-size:20px;color:#fff}
+.res .gv{display:flex;align-items:baseline;gap:8px;flex:none;white-space:nowrap}
+.res .gv .gl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.res .gv b{font-family:var(--serif);font-weight:600;font-size:27px;color:#fff;line-height:1}
+.res .body{padding:18px 20px 20px}
+.res .reg{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.res .nm{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--navy);margin:5px 0 12px;line-height:1.1}
+.res .meta{display:flex;gap:14px;font-size:12.5px;color:rgba(22,41,74,.6);border-top:1px solid rgba(22,41,74,.1);padding-top:13px;flex-wrap:wrap}
+@media(hover:none){.res .rev{opacity:1}}
+@media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.grid{grid-template-columns:1fr;max-width:360px}}
+
+.res .gv b{font-size:19px}
+.res .price{white-space:nowrap}
+
+.res .rev-r{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.res .rev-l{display:flex;flex-direction:column;min-width:0}
+
+.res .price b{font-size:23px}
+.res .gv b{font-size:23px}
+.res .rate{font-size:14px}
+.res .rate svg{width:15px;height:15px}
+
+/* ===== Card v3 (Desktop/Mobil) ===== */
+.res .fav{position:absolute;top:13px;right:13px;width:38px;height:38px;border-radius:50%;background:rgba(10,22,40,.42);border:1px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:4;transition:.2s}
+.res .fav:hover{background:rgba(10,22,40,.6)}
+.res .fav svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.6}
+.res .fav.active svg{fill:var(--gold-d);stroke:var(--gold-d)}
+.res .rev{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;opacity:0;transition:opacity .4s;background:linear-gradient(180deg,rgba(10,22,40,0) 52%,rgba(8,18,34,.7) 100%);z-index:2;padding:14px}
+.res:hover .rev{opacity:1}
+.res .rev .gv{display:flex;align-items:baseline;gap:8px}
+.res .rev .gv .gl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.res .rev .gv b{font-family:var(--serif);font-weight:600;font-size:23px;color:#fff;line-height:1}
+.res .mrate{display:none;position:absolute;top:13px;left:13px;z-index:3;align-items:center;gap:5px;background:rgba(10,22,40,.5);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);color:#fff;font-size:12.5px;padding:5px 10px;border-radius:999px}
+.res .mrate svg{width:13px;height:13px}
+.res .body .cfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:13px}
+.res .body .cprice{font-family:var(--serif);color:var(--navy);line-height:1;white-space:nowrap;margin:0}
+.res .body .cprice b{font-size:24px;font-weight:600}
+.res .body .cprice .pn{font-family:var(--sans);font-size:12.5px;color:rgba(22,41,74,.55);font-weight:400}
+.res .body .crate{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--navy)}
+.res .body .crate svg{width:15px;height:15px}
+.res .body .cgvs{display:none;align-items:baseline;gap:7px}
+.res .body .cgvs .gl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.res .body .cgvs b{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--navy);line-height:1}
+@media(max-width:620px){.res .rev{display:none}.res .mrate{display:flex}.res .body .crate{display:none}.res .body .cgvs{display:flex}}
+</style>
+</head>
+<body>
+<div class="head">
+  <span class="eyebrow">Asset · Komponente</span>
+  <h1>Residenz-Card</h1>
+  <p>Eine Card f&uuml;r alle Seiten: eckiges Hochformat-Bild, Name &amp; Eckdaten im wei&szlig;en Fu&szlig;. Beim Hover erscheinen Stern-Favorit, Bewertung, Preis und der <b>Grand Voyage Score</b> (unten rechts). Fahre mit der Maus &uuml;ber eine Card.</p>
+</div>
+<div class="grid">
+  <a class="res" href="#"><div class="ph"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=70" alt=""><button class="fav" aria-label="Merken"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></button><span class="mrate"><svg viewBox="0 0 24 24" fill="#C6A66A"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg>4.96</span><div class="rev"><div class="gv"><span class="gl">GVS</span><b>96</b></div></div></div><div class="body"><div class="reg">C&ocirc;te d'Azur</div><div class="nm">Villa M&eacute;ridienne</div><div class="meta"><span>8 G&auml;ste</span><span>4 Schlafz.</span><span>3 B&auml;der</span></div><div class="cfoot"><span class="cprice"><b>1.290 &euro;</b> <span class="pn">/ Nacht</span></span><span class="crate"><svg viewBox="0 0 24 24" fill="#C6A66A"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg>4.96</span><span class="cgvs"><span class="gl">GVS</span><b>96</b></span></div></div></a>
+  <a class="res" href="#"><div class="ph"><img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=800&q=70" alt=""><button class="fav active" aria-label="Merken"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></button><span class="mrate"><svg viewBox="0 0 24 24" fill="#C6A66A"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg>4.92</span><div class="rev"><div class="gv"><span class="gl">GVS</span><b>92</b></div></div></div><div class="body"><div class="reg">Tessin &middot; Lago Maggiore</div><div class="nm">Casa Vista</div><div class="meta"><span>6 G&auml;ste</span><span>3 Schlafz.</span><span>2 B&auml;der</span></div><div class="cfoot"><span class="cprice"><b>940 &euro;</b> <span class="pn">/ Nacht</span></span><span class="crate"><svg viewBox="0 0 24 24" fill="#C6A66A"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg>4.92</span><span class="cgvs"><span class="gl">GVS</span><b>92</b></span></div></div></a>
+  <a class="res" href="#"><div class="ph"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=70" alt=""><button class="fav" aria-label="Merken"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></button><span class="mrate"><svg viewBox="0 0 24 24" fill="#C6A66A"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg>4.98</span><div class="rev"><div class="gv"><span class="gl">GVS</span><b>98</b></div></div></div><div class="body"><div class="reg">Mallorca</div><div class="nm">Finca Palmera</div><div class="meta"><span>10 G&auml;ste</span><span>5 Schlafz.</span><span>4 B&auml;der</span></div><div class="cfoot"><span class="cprice"><b>1.540 &euro;</b> <span class="pn">/ Nacht</span></span><span class="crate"><svg viewBox="0 0 24 24" fill="#C6A66A"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg>4.98</span><span class="cgvs"><span class="gl">GVS</span><b>98</b></span></div></div></a>
+</div>
+<script>
+  document.querySelectorAll('.fav').forEach(function(f){f.addEventListener('click',function(e){e.preventDefault();f.classList.toggle('active');});});
+</script>
+</body>
+</html>

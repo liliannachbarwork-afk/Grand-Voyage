@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Region — Grand Voyage</title>
+<meta name="description" content="Eine Region bei Grand Voyage: Erlebnisse, Residenzen und Geschichten, alle über die Region verknüpft.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gv-portal.css">
+</head>
+<body data-page="region">
+<header id="hdr">
+  <div class="hwrap">
+    <a class="brand" href="grand-voyage-hero_15-scharf.html">
+      <img class="lw" src="gv-logo-white.png" alt="Grand Voyage">
+      <img class="ln" src="gv-logo-navy.png" alt="Grand Voyage">
+    </a>
+    <ul class="nav-links">
+      <li><a href="grand-voyage-reiseziele.html" class="active">Reiseziele</a></li>
+      <li><a href="grand-voyage-residenzen_6-scharf.html">Residenzen</a></li>
+      <li><a href="grand-voyage-erlebnisse.html">Erlebnisse</a></li>
+      <li><a href="grand-voyage-journal.html">Journal</a></li>
+      <li><button class="moretrig" id="moreTrig">Mehr <span class="car">&#9662;</span></button>
+        <div class="moredrop" id="moreDrop">
+          <a href="#">Kollektionen</a><a href="#">Gastgeber werden</a><a href="#">Geschenkgutscheine</a><a href="#">&Uuml;ber uns</a><a href="#">Kontakt</a>
+        </div></li>
+    </ul>
+    <div class="hright">
+      <button class="iconbtn fav-h" id="favBtn" aria-label="Favoriten"><svg viewBox="0 0 24 24"><path d="M12 2.7L14.53 8.52L20.84 9.13L16.09 13.33L17.47 19.52L12 16.3L6.53 19.52L7.91 13.33L3.16 9.13L9.47 8.52Z"/></svg></button>
+      <button class="iconbtn person" id="loginBtn" aria-label="Login"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0" stroke-linecap="round"/></svg></button>
+      <button class="burger" id="burger" aria-label="Men&uuml;"><svg class="burger-i" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><line x1="4" y1="9" x2="22" y2="9"/><line x1="4" y1="13" x2="22" y2="13"/><line x1="4" y1="17" x2="22" y2="17"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="dhero">
+  <div class="dbg"><img id="r-hero-img" src="" alt=""></div>
+  <div class="inner">
+    <div class="crumb"><a href="grand-voyage-reiseziele.html">Reiseziele</a> / <span data-rname>Region</span></div>
+    <span class="eyebrow" id="r-eyebrow">Region</span>
+    <h1 id="r-name">Region</h1>
+    <p class="sub" id="r-tagline"></p>
+  </div>
+</section>
+<section><div class="intro reveal"><span class="eyebrow">Über die Region</span><div id="r-intro"></div><p class="zz-meta" id="r-count" style="margin-top:20px"></p></div></section>
+<section id="region-erlebnisse" class="sec-tight">
+  <div class="sec-head reveal"><span class="eyebrow">Erlebnisse</span><h2 class="h2">Was Sie hier erleben</h2></div>
+  <div class="scroll-wrap"><div class="exp-scroll" data-scroll data-render="experiences" data-region="auto"></div><button class="snav prev" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="snav next" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+<section id="region-residenzen" class="sec-tight">
+  <div class="sec-head reveal"><span class="eyebrow">Residenzen</span><h2 class="h2">Wo Sie wohnen</h2></div>
+  <div class="scroll-wrap"><div class="res-scroll" data-scroll data-render="stays" data-region="auto"></div><button class="snav prev" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="snav next" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+<section id="region-journal" class="sec-tight">
+  <div class="sec-head reveal"><span class="eyebrow">Journal</span><h2 class="h2">Geschichten aus der Region</h2></div>
+  <div class="scroll-wrap"><div class="jour-scroll" data-scroll data-render="articles" data-region="auto"></div><button class="snav prev" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="snav next" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+<section class="cta-band"><span class="eyebrow">Bereit?</span><h2>Diese Region buchen</h2><a class="btn-solid" id="r-residenzen-link" href="grand-voyage-residenzen_6-scharf.html">Residenzen dieser Region</a></section>
+</main>
+<footer>
+  <div class="f-bg"><div class="water"></div><svg class="wn wn1" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><filter id="fn1"><feTurbulence type="fractalNoise" baseFrequency="0.009 0.024" numOctaves="5" seed="9" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .34 .34 .34 0 0"/></filter><rect width="100%" height="100%" filter="url(#fn1)"/></svg><svg class="wn wn2" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><filter id="fn2"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="3" seed="3" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .34 .34 .34 0 0"/></filter><rect width="100%" height="100%" filter="url(#fn2)"/></svg><div class="caustics"></div><div class="vig"></div></div>
+  <div class="f-top">
+    <div class="f-brand"><img src="gv-logo-white.png" alt="Grand Voyage"><p>Handverlesene Luxusunterk&uuml;nfte<br>in Europas sch&ouml;nsten Regionen.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.55.21.95.47 1.37.89.42.42.68.82.89 1.37.17.4.36 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.21.55-.47.95-.89 1.37-.42.42-.82.68-1.37.89-.4.17-1 .36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.55-.21-.95-.47-1.37-.89-.42-.42-.68-.82-.89-1.37-.17-.4-.36-1-.42-2.2-.07-1.3-.07-1.7-.07-4.9s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.21-.55.47-.95.89-1.37.42-.42.82-.68 1.37-.89.4-.17 1-.36 2.2-.42 1.3-.06 1.7-.07 4.9-.07zm0 3.05A6.75 6.75 0 1 0 18.75 12 6.76 6.76 0 0 0 12 5.25zm0 11.13A4.38 4.38 0 1 1 16.38 12 4.38 4.38 0 0 1 12 16.38zM18.96 5a1.58 1.58 0 1 1-1.58-1.58A1.58 1.58 0 0 1 18.96 5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 22v-8h3l1-4h-4V8c0-1 .3-1.7 1.8-1.7H17V2.8C16.4 2.7 15.3 2.6 14.3 2.6 11.7 2.6 10 4.1 10 7.3V10H7v4h3v8z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.4" y="9" width="3.1" height="11" rx="0.3"/><circle cx="3.95" cy="5.4" r="1.95"/><path d="M8.6 9h2.97v1.5h.05c.42-.78 1.46-1.6 3.02-1.6 3.2 0 3.86 2 3.86 4.7V20h-3.15v-4.85c0-1.16-.02-2.65-1.66-2.65-1.66 0-1.92 1.27-1.92 2.57V20H8.6V9z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="#fff"><path d="M23 7.5s-.2-1.6-.9-2.3c-.8-.9-1.8-.9-2.2-1C16.8 4 12 4 12 4s-4.8 0-7.9.2c-.4.1-1.4.1-2.2 1-.7.7-.9 2.3-.9 2.3S.8 9.4.8 11.3v1.4c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.8.9 1.9.9 2.4 1 1.7.2 7.7.2 7.7.2s4.8 0 7.9-.2c.4-.1 1.4-.1 2.2-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.4c0-1.9-.2-3.8-.2-3.8zM9.8 15.1V8.9l6.2 3.1z"/></svg></a>
+      </div>
+    </div>
+    <div class="f-col"><h4>Reiseziele</h4><a href="grand-voyage-region.html?r=alpen">Alpen &amp; Tirol</a><a href="grand-voyage-region.html?r=cote-dazur">C&ocirc;te d'Azur</a><a href="grand-voyage-region.html?r=toskana">Toskana</a><a href="grand-voyage-region.html?r=ostsee">Ostsee</a></div>
+    <div class="f-col"><h4>Entdecken</h4><a href="grand-voyage-reiseziele.html">Reiseziele</a><a href="grand-voyage-residenzen_6-scharf.html">Residenzen</a><a href="grand-voyage-erlebnisse.html">Erlebnisse</a><a href="grand-voyage-journal.html">Journal</a></div>
+    <div class="f-col"><h4>Service</h4><a href="#">H&auml;ufige Fragen</a><a href="#">Newsletter</a><a href="#">Kontakt</a><a href="#">Hilfe</a></div>
+    <div class="f-col"><h4>&Uuml;ber uns</h4><a href="#">&Uuml;ber Grand Voyage</a><a href="#">Unser Konzept</a><a href="#">Firmenkontakt</a><a href="#">Presse</a></div>
+  </div>
+  <div class="f-bottom"><span class="cpr">&copy; 2026 Grand Voyage</span><div class="lks"><a href="#">Datenschutz</a><a href="#">Impressum</a><a href="#">AGB</a></div><div class="fhost"><a href="#">Gastgeber werden</a></div></div>
+</footer>
+<div class="m-overlay" id="ov">
+  <button class="m-close" id="ovClose">&times;</button>
+  <nav class="m-nav"><a href="grand-voyage-reiseziele.html">Reiseziele</a><a href="grand-voyage-residenzen_6-scharf.html">Residenzen</a><a href="grand-voyage-erlebnisse.html">Erlebnisse</a><a href="grand-voyage-journal.html">Journal</a></nav>
+  <div class="m-sub"><a href="#">Kollektionen</a><a href="#">Gastgeber werden</a><a href="#">Gutscheine</a><a href="#">&Uuml;ber uns</a><a href="#">Kontakt</a></div>
+  <button class="m-login">Login</button>
+</div>
+
+<button class="totop" id="totop" aria-label="Nach oben"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 12l6-6 6 6"/></svg></button>
+
+<script src="gv-data.js"></script>
+<script src="gv-portal.js"></script>
+</body>
+</html>
